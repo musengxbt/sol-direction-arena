@@ -1,0 +1,8 @@
+target/
+.anchor/
+node_modules/
+*.keypair.json
+*-keypair.json
+wallet*.json
+.hidden/
+.env

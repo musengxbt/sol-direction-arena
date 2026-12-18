@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOL Direction Arena — Play the Market</title>
+<style>body{margin:0;font-family:system-ui;background:#0b1020;color:#e8ecff}main{max-width:760px;margin:auto;padding:24px}
+.card{background:#151b33;border:1px solid #2a3464;border-radius:16px;padding:20px;margin:16px 0}
+.price{font-size:44px;font-weight:800}.timer{font-size:28px;color:#ffd166}
+button{font-size:22px;padding:16px 28px;border:0;border-radius:12px;cursor:pointer;margin:6px}
+.up{background:#16c784;color:#04150c}.down{background:#ea3943;color:#fff}.ghost{background:#2a3464;color:#fff;font-size:15px;padding:10px 16px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #2a3464;text-align:left}
+.badge{background:#ffd166;color:#111;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}</style></head>
+<body><main>
+<h1>⚔️ SOL Direction Arena <span class="badge">Solana Blitz v11 · Play the Market</span></h1>
+<p>Tebak arah harga SOL dalam ronde 60 detik. Settlement ronde adil via <b>MagicBlock VRF</b> (devnet) — hasil acak terverifikasi onchain, bukan server.</p>
+<div class="card"><div>SOL / USD (simulasi demo, seed dari VRF callback)</div>
+<div class="price" id="price">$—</div><div class="timer">⏱ <span id="timer">60</span>s · Ronde <span id="round">1</span></div>
+<div id="status">Pilih arahmu untuk ronde ini:</div>
+<button class="up" onclick="pick('UP')">▲ UP</button><button class="down" onclick="pick('DOWN')">▼ DOWN</button>
+<button class="ghost" onclick="settle()">Settle sekarang (demo VRF)</button>
+<div>Skor: <b id="score">0</b> · Menang <b id="wins">0</b>/<b id="played">0</b></div></div>
+<div class="card"><h3>Riwayat ronde</h3><table><thead><tr><th>Ronde</th><th>Pilihan</th><th>Harga awal→akhir</th><th>VRF byte</th><th>Hasil</th></tr></thead><tbody id="hist"></tbody></table></div>
+<p style="opacity:.7">Demo lokal: byte VRF disimulasikan dari crypto.getRandomValues. Versi onchain: program Anchor di <code>program/</code> meminta randomness ke SolanaVrf (DEFAULT_QUEUE, devnet) dan callback <code>callback_settle_round</code> menentukan drift harga ronde.</p>
+</main><script>
+let price=180+Math.random()*20,start=price,round=1,t=60,choice=null,score=0,wins=0,played=0;
+const $=id=>document.getElementById(id);
+function render(){$('price').textContent='$'+price.toFixed(2);$('timer').textContent=t;$('round').textContent=round;
+$('score').textContent=score;$('wins').textContent=wins;$('played').textContent=played}
+function pick(c){choice=c;$('status').textContent='Pilihanmu: '+c+' — tunggu settlement ronde.'}
+function settle(){const b=new Uint8Array(32);crypto.getRandomValues(b);
+ // Pola sama dgn callback onchain: byte VRF -> drift -2%..+2%
+ const drift=((b[0]/255)-0.5)*0.04, end=start*(1+drift), dir=end>=start?'UP':'DOWN';
+ const win=choice===dir; played++; if(win){wins++;score+=100}else if(choice)score-=25;
+ $('hist').insertAdjacentHTML('afterbegin',`<tr><td>${round}</td><td>${choice||'—'}</td><td>$${start.toFixed(2)}→$${end.toFixed(2)}</td><td>0x${b[0].toString(16).padStart(2,'0')}…</td><td>${choice?(win?'✅ MENANG +100':'❌ Kalah -25'):'— ('+dir+')'}</td></tr>`);
+ price=end;start=end;round++;t=60;choice=null;$('status').textContent='Ronde baru — pilih arahmu:';render()}
+setInterval(()=>{price*=1+(Math.random()-0.5)*0.0015;t--;if(t<=0)settle();render()},1000);render();
+</script></body></html>
