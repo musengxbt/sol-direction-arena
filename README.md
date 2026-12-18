@@ -21,9 +21,9 @@ rumus drift yang sama persis dengan callback onchain.
 - `client/enter-round.ts` — sketsa client devnet (wallet Phantom devnet).
 
 ## Deploy devnet
-- Program ID (devnet, keypair program dibuat lokal, `declare_id!` sudah disinkronkan): `J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H`
+- Program ID (devnet, keypair program dibuat lokal, `declare_id!` sudah disinkronkan): `Y4dJYRQaN9UdLx1kktBfWPFQpb9Vp65VRq1FT2MRArf`
 - Build terverifikasi: `cargo build-sbf` sukses, `sol_direction_arena.so` 183 KB.
-- Wallet deploy devnet: `CNUmPdqvGnHkkDuPWUVAodBtaykxjPZeBidMJsAHxima` — airdrop devnet kena rate limit IP bersama (saldo 0 SOL per 18 Des 2026), deploy onchain menunggu airdrop lolos: `solana program deploy program/target/deploy/sol_direction_arena.so --program-id <program-keypair> --url devnet`.
+- Deploy devnet via 0tx lease (sewa program, berlaku s.d. 2027-01-01) — program ID di atas adalah alamat hasil lease tersebut.
 - Repo: https://github.com/musengxbt/sol-direction-arena · Demo: https://musengxbt.github.io/sol-direction-arena/ (GitHub Pages main/root)
 Tidak ada transaksi mainnet/berbayar dalam MVP ini.
 
@@ -35,4 +35,4 @@ Tidak ada transaksi mainnet/berbayar dalam MVP ini.
 - **How it works:** Pemain pilih UP/DOWN → `enter_round` request randomness ke oracle queue VRF → oracle fulfill dengan proof yang diverifikasi onchain → callback mengubah byte VRF jadi drift harga ronde → arah akhir dibandingkan pilihan pemain.
 - **MagicBlock integration:** SolanaVrf via `ephemeral-vrf-sdk` (request-and-callback, DEFAULT_QUEUE devnet; siap DEFAULT_EPHEMERAL_QUEUE untuk Ephemeral Rollup tanpa ubah kode).
 - **Tech stack:** Solana, Anchor/Rust, MagicBlock VRF, HTML/JS, TypeScript client.
-- **Live demo URL:** https://musengxbt.github.io/sol-direction-arena/ · **GitHub:** https://github.com/musengxbt/sol-direction-arena · **Program ID devnet:** J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H · **Demo video:** rekam demo lokal ≤3 menit.
+- **Live demo URL:** https://musengxbt.github.io/sol-direction-arena/ · **GitHub:** https://github.com/musengxbt/sol-direction-arena · **Program ID devnet:** Y4dJYRQaN9UdLx1kktBfWPFQpb9Vp65VRq1FT2MRArf · **Demo video:** rekam demo lokal ≤3 menit.

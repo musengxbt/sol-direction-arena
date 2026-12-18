@@ -8,7 +8,7 @@ use ephemeral_vrf_sdk::anchor::vrf;
 use ephemeral_vrf_sdk::instructions::{create_request_randomness_ix, RequestRandomnessParams};
 use ephemeral_vrf_sdk::types::SerializableAccountMeta;
 
-declare_id!("J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H");
+declare_id!("Y4dJYRQaN9UdLx1kktBfWPFQpb9Vp65VRq1FT2MRArf");
 
 #[program]
 pub mod sol_direction_arena {
