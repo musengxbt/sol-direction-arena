@@ -8,7 +8,7 @@ use ephemeral_vrf_sdk::anchor::vrf;
 use ephemeral_vrf_sdk::instructions::{create_request_randomness_ix, RequestRandomnessParams};
 use ephemeral_vrf_sdk::types::SerializableAccountMeta;
 
-declare_id!("11111111111111111111111111111111"); // ganti setelah `anchor keys sync` (devnet)
+declare_id!("J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H");
 
 #[program]
 pub mod sol_direction_arena {

@@ -12,7 +12,7 @@ rumus drift yang sama persis dengan callback onchain.
 ## Arsitektur
 - `index.html` — UI arena: harga, timer 60s, UP/DOWN, skor, riwayat ronde.
 - `program/src/lib.rs` — program Anchor: `enter_round` meminta randomness ke
-  SolanaVrf (`ephemeral-vrf-sdk` 0.3.0, `DEFAULT_QUEUE` devnet;
+  SolanaVrf (`ephemeral-vrf-sdk` 0.18.2 (anchor-compat, Anchor 0.32), `DEFAULT_QUEUE` devnet;
   `DEFAULT_EPHEMERAL_QUEUE` bila didelegasikan ke Ephemeral Rollup),
   `callback_settle_round` (hanya signer VRF program) mengubah byte randomness
   jadi drift -2%..+2% dan menentukan menang/kalah.
@@ -20,10 +20,12 @@ rumus drift yang sama persis dengan callback onchain.
   dengan atribusi di kode.
 - `client/enter-round.ts` — sketsa client devnet (wallet Phantom devnet).
 
-## Deploy devnet (langkah berikutnya, butuh wallet devnet)
-`anchor build && anchor keys sync && anchor deploy --provider.cluster devnet`
-lalu isi program ID di `declare_id!` dan hubungkan client. Tidak ada transaksi
-mainnet/berbayar dalam MVP ini.
+## Deploy devnet
+- Program ID (devnet, keypair program dibuat lokal, `declare_id!` sudah disinkronkan): `J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H`
+- Build terverifikasi: `cargo build-sbf` sukses, `sol_direction_arena.so` 183 KB.
+- Wallet deploy devnet: `CNUmPdqvGnHkkDuPWUVAodBtaykxjPZeBidMJsAHxima` — airdrop devnet kena rate limit IP bersama (saldo 0 SOL per 18 Des 2026), deploy onchain menunggu airdrop lolos: `solana program deploy program/target/deploy/sol_direction_arena.so --program-id <program-keypair> --url devnet`.
+- Repo: https://github.com/musengxbt/sol-direction-arena · Demo: https://musengxbt.github.io/sol-direction-arena/ (GitHub Pages main/root)
+Tidak ada transaksi mainnet/berbayar dalam MVP ini.
 
 ## Teks form submit Blitz v11
 - **Project name:** SOL Direction Arena
@@ -33,4 +35,4 @@ mainnet/berbayar dalam MVP ini.
 - **How it works:** Pemain pilih UP/DOWN → `enter_round` request randomness ke oracle queue VRF → oracle fulfill dengan proof yang diverifikasi onchain → callback mengubah byte VRF jadi drift harga ronde → arah akhir dibandingkan pilihan pemain.
 - **MagicBlock integration:** SolanaVrf via `ephemeral-vrf-sdk` (request-and-callback, DEFAULT_QUEUE devnet; siap DEFAULT_EPHEMERAL_QUEUE untuk Ephemeral Rollup tanpa ubah kode).
 - **Tech stack:** Solana, Anchor/Rust, MagicBlock VRF, HTML/JS, TypeScript client.
-- **Live demo URL:** (isi setelah deploy hosting statis) · **GitHub:** (isi setelah push) · **Demo video:** rekam demo lokal ≤3 menit.
+- **Live demo URL:** https://musengxbt.github.io/sol-direction-arena/ · **GitHub:** https://github.com/musengxbt/sol-direction-arena · **Program ID devnet:** J4eWwt9oLQ9ZTGLaQrQWtuoJ8ivtA16GujWaRDsr7M2H · **Demo video:** rekam demo lokal ≤3 menit.
